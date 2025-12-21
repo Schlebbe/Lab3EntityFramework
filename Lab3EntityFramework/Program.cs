@@ -1,7 +1,6 @@
 ﻿using Lab3EntityFramework.Data;
 using Lab3EntityFramework.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using Spectre.Console;
 using System.Globalization;
 
@@ -26,18 +25,38 @@ namespace Lab3EntityFramework
                 {
                     case "View all students":
                         ViewAllStudents(context);
+                        Console.WriteLine("Press any key to continue...");
+                        Console.ReadKey();
+                        Console.Clear();
+                        Main(args);
                         break;
                     case "View all students in specific class":
                         ViewStudentsInClass(context);
+                        Console.WriteLine("Press any key to continue...");
+                        Console.ReadKey();
+                        Console.Clear();
+                        Main(args);
                         break;
                     case "Add student":
                         AddStudent(context);
+                        Console.WriteLine("Press any key to continue...");
+                        Console.ReadKey();
+                        Console.Clear();
+                        Main(args);
                         break;
                     case "View staff":
                         ViewAllStaff(context);
+                        Console.WriteLine("Press any key to continue...");
+                        Console.ReadKey();
+                        Console.Clear();
+                        Main(args);
                         break;
                     case "Add staff":
                         AddStaff(context);
+                        Console.WriteLine("Press any key to continue...");
+                        Console.ReadKey();
+                        Console.Clear();
+                        Main(args);
                         break;
                     case "Exit":
                         return;
@@ -50,13 +69,13 @@ namespace Lab3EntityFramework
             PromptSortOrder(out var option, out var sortOrder);
 
             var students = new List<Student>();
-            if (option == "Firstname")
+            if (option == "First name")
             {
                 students = sortOrder == "Ascending"
                     ? context.Students.OrderBy(s => s.FirstName).ToList()
                     : context.Students.OrderByDescending(s => s.FirstName).ToList();
             }
-            else if (option == "Lastname")
+            else if (option == "Last name")
             {
                 students = sortOrder == "Ascending"
                     ? context.Students.OrderBy(s => s.LastName).ToList()
@@ -79,13 +98,13 @@ namespace Lab3EntityFramework
             PromptSortOrder(out var option, out var sortOrder);
 
             var sortedStudents = new List<Student>();
-            if (option == "Firstname")
+            if (option == "First name")
             {
                 sortedStudents = sortOrder == "Ascending"
                     ? selectedClass.Students.OrderBy(s => s.FirstName).ToList()
                     : selectedClass.Students.OrderByDescending(s => s.FirstName).ToList();
             }
-            else if (option == "Lastname")
+            else if (option == "Last name")
             {
                 sortedStudents = sortOrder == "Ascending"
                     ? selectedClass.Students.OrderBy(s => s.LastName).ToList()
